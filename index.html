@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Photo Gallery</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<style>
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  line-height: 1.6;
+  color: #ddd;
+  background-color: #121212;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #1f1f1f;
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+header .logo {
+  display: flex;
+  align-items: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+header .logo img {
+  margin-right: 10px;
+  height: 50px;
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+}
+
+header nav ul li {
+  margin-left: 20px;
+}
+
+header nav ul li a {
+  text-decoration: none;
+  color: #fff;
+  font-size: 16px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+header nav ul li a:hover {
+  color: #1e90ff;
+  transform: scale(1.1);
+}
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTFK5uKHHSmvGNOitfYVG07FX-SLgznzdzaw&s') no-repeat center/cover;
+  color: #fff;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+.hero p {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  animation: fadeIn 2s ease-in-out;
+}
+
+.hero button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  background: #1e90ff;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.hero button:hover {
+  background: #104e8b;
+  transform: scale(1.1);
+}
+
+/* Gallery Section */
+.gallery {
+  padding: 40px 20px;
+}
+
+.gallery h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+.art-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.art-piece {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: #222;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 1.5s ease-in-out;
+}
+
+.art-piece img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.art-piece:hover img {
+  transform: scale(1.1);
+}
+
+.art-piece:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
+}
+
+.art-piece-info {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+/* About Us Section */
+.about-us {
+  padding: 40px 20px;
+  background-color: #1f1f1f;
+  color: #ddd;
+  text-align: center;
+}
+
+.about-us h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #fff;
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+.about-us p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  max-width: 800px;
+  margin: 0 auto;
+  animation: fadeInUp 1.5s ease-in-out;
+}
+
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #1f1f1f;
+  color: #fff;
+}
+
+footer .social-icons a {
+  margin: 0 10px;
+  color: #1e90ff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+footer .social-icons a:hover {
+  color: #fff;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      Gallery Verse
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">About</a></li>
+	<li><a href="#contact">Contact</a></li>
+
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Welcome to the Gallery Verse</h1>
+      <p>Discover a world of creativity and imagination</p>
+      <button onclick="scrollToGallery()">Start Exploring</button>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="gallery" id="gallery">
+    <h2>Photo Gallery</h2>
+    <div class="art-grid">
+      <!-- Art Piece 1 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://cdn.leonardo.ai/users/65eede11-a939-42a9-bc6f-9f7a2740b900/generations/2de23c54-52c4-475a-81d4-3c7c1a52363a/Leonardo_Phoenix_Pixarstyle_whimsical_animation_of_a_glowing_f_1.jpg" alt="Phoenix Artwork">
+                <div class="art-piece-info">
+                    <h2>Glowing ethereals</h2>
+                </div>
+            </div>
+            <!-- Art Piece 2 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://cdn.leonardo.ai/users/c87d805d-5621-416b-8162-0ac3ef7c3d65/generations/422b0bea-849c-48a8-a976-a8d2c0a69bff/variations/Default_Image_is_a_vibrant_detailed_animestyle_illustration_de_0_422b0bea-849c-48a8-a976-a8d2c0a69bff_0.jpg" alt="Phoenix Artwork">
+                <div class="art-piece-info">
+                    <h2>Tranquil Japanese village</h2>
+                </div>
+            </div>
+
+            <!-- Art Piece 3 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://cdn.leonardo.ai/users/a39e107f-7748-41ee-b786-67b2cbf771d5/generations/dc5f0d80-67d4-4690-b583-6c7eaf15b7e6/Leonardo_Phoenix_vibrant_garden_that_seamlessly_blends_with_th_0.jpg?w=512" alt="Phoenix Artwork">
+                <div class="art-piece-info">
+                    <h2>Sea Waves</h2>
+                </div>
+            </div>
+<!-- Art Piece 4 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://cdn.leonardo.ai/users/f94a3c4e-88fc-4e49-ae03-cdac8054861a/generations/7fc8db26-9a23-46cd-9386-c0dfa09f497c/variations/alchemyrefiner_alchemymagic_3_7fc8db26-9a23-46cd-9386-c0dfa09f497c_0.jpg" alt="Phoenix Artwork">
+                <div class="art-piece-info">
+                    <h2>Dinosaurs</h2>
+                </div>
+            </div>
+        </div>
+
+<div class="art-grid">
+            <!-- Art Piece 5 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://cdn.leonardo.ai/users/7046b96b-24b7-4732-a046-b25081e980d9/generations/e811eb08-701e-4f16-a59b-1fbe013d69e9/variations/alchemyrefiner_alchemymagic_2_e811eb08-701e-4f16-a59b-1fbe013d69e9_0.jpg">
+                <div class="art-piece-info">
+                    <h2>Magic Girl</h2>                 
+                </div>
+            </div>
+
+            <!-- Art Piece 6 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://cdn.leonardo.ai/users/c8b5d957-5b81-434e-95ac-a9e68bdc85db/generations/9c8a4573-4bde-4c05-a113-60b33165d4c1/Leonardo_Phoenix_A_majestic_sprawling_fantasy_castle_with_turr_2.jpg">
+                <div class="art-piece-info">
+                    <h2>Majestic fairytale</h2>                    
+                </div>
+            </div>
+
+            <!-- Art Piece 7 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://cdn.leonardo.ai/users/d4934203-8695-46c5-be1b-dd6fbe7d6543/generations/ca19cb8b-2646-4f20-9813-3c2e3cb8a1a7/variations/alchemyrefiner_alchemymagic_0_ca19cb8b-2646-4f20-9813-3c2e3cb8a1a7_0.jpg?w=512">
+                <div class="art-piece-info">
+                    <h2>Tree Galexy</h2>
+                </div>
+            </div>
+
+            <!-- Art Piece 8 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://cdn.leonardo.ai/users/f2957b47-c861-4c9b-a523-f1fc6555efe7/generations/d97325a7-e94e-409f-bdf4-f633f465256b/Leonardo_Anime_XL_A_vast_cosmic_expanse_with_a_reflective_surf_1.jpg" alt="Phoenix Artwork">
+                <div class="art-piece-info">
+                    <h2>Sunset with girl</h2>
+                </div>
+            </div>
+        </div>
+<div class="art-grid">
+            <!-- Art Piece 9 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://cdn.leonardo.ai/users/8f289894-1bde-4281-96e0-727bf36925f7/generations/9dcf233d-8274-42fa-978a-454a52664a7a/Leonardo_Lightning_XL_Bees_carrying_pollen_from_flowers_2.jpg?w=512">
+                <div class="art-piece-info">
+                    <h2>Honey bees</h2>                    
+                </div>
+            </div>
+
+            <!-- Art Piece 10  -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://cdn.leonardo.ai/users/ae720cff-b0c6-4f57-810c-ac7d2e2a648c/generations/72b8bd8f-fc7d-43bc-97bc-c3ba2cdab32f/Leonardo_Kino_XL_Sunset_orange_and_pink_sky_peaceful_landscape_1.jpg">
+                <div class="art-piece-info">
+                    <h2>Replection</h2>             
+                </div>
+            </div>
+
+            <!-- Art Piece 11 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://cdn.leonardo.ai/users/baae3dee-468a-4dc2-b6bc-5adf398f61cc/generations/a811c694-e1e7-45a3-918b-090e7503ef9e/Leonardo_Lightning_XL_Illustrative_drawn_2d_animation_style_de_1.jpg?w=512">
+                <div class="art-piece-info">
+                    <h2>Black Unicorn</h2>                    
+                </div>
+            </div>
+
+            <!-- Art Piece 12 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://cdn.leonardo.ai/users/43c086cd-8357-4a4f-9382-86a14aebe125/generations/ce147939-0741-4999-bd2d-d6f12e726360/variations/alchemyrefiner_alchemymagic_1_ce147939-0741-4999-bd2d-d6f12e726360_0.jpg?w=512" alt="Phoenix Artwork">
+                <div class="art-piece-info">
+                    <h2>Royal Tiger</h2>                    
+                </div>
+            </div>
+        </div>
+
+<div class="art-grid">
+            <!-- Art Piece 13 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://ideogram.ai/assets/progressive-image/balanced/response/g_zk1n1ATrSz5l1TrH02Yw" alt="Phoenix Artwork">
+                <div class="art-piece-info">
+                    <h2>Divine angel</h2>
+                </div>
+            </div>
+
+            <!-- Art Piece 14 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://ideogram.ai/assets/progressive-image/balanced/response/GdFCV61KRSeOhejkcPW5Hg" alt="Phoenix Artwork">
+                <div class="art-piece-info">
+                    <h2>Classic</h2>
+                </div>
+            </div>
+
+            <!-- Art Piece 15 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://ideogram.ai/assets/image/lossless/response/--J9aIXMRhm-yhG6yMJjJw" alt="Phoenix Artwork">
+                <div class="art-piece-info">
+                    <h2>Beauty</h2>
+                </div>
+            </div>
+
+            <!-- Art Piece 16 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://ideogram.ai/assets/progressive-image/balanced/response/gQBMsIuAQ2OKcpax4EVuyw" alt="Phoenix Artwork">
+                <div class="art-piece-info">
+                    <h2>Flower Eye</h2>
+                </div>
+            </div>
+        </div>
+
+<div class="art-grid">
+            <!-- Art Piece 17 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://ideogram.ai/assets/progressive-image/balanced/response/p70ucwUmQ3KIm2zofvI4Hg" alt="Phoenix Artwork">
+                <div class="art-piece-info">
+                    <h2>Angel</h2>
+                </div>
+            </div>
+
+            <!-- Art Piece 18 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://ideogram.ai/assets/progressive-image/balanced/response/LVNRtmO2ShSzP7fYtYsm4w" alt="Phoenix Artwork">
+                <div class="art-piece-info">
+                    <h2>Stachue</h2>
+                </div>
+            </div>
+
+            <!-- Art Piece 19 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://ideogram.ai/assets/progressive-image/balanced/response/kXPt0WUZQUmzH2ntIQK6aQ" alt="Phoenix Artwork">
+                <div class="art-piece-info">
+                    <h2>Sun ray</h2>
+                </div>
+            </div>
+
+            <!-- Art Piece 20 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://ideogram.ai/assets/progressive-image/balanced/response/9lvGt9V5RJS-AhMNCDDA2w" alt="Phoenix Artwork">
+                <div class="art-piece-info">
+                    <h2>Hand of Nature</h2>
+                </div>
+            </div>
+        </div>
+
+<div class="art-grid">
+            <!-- Art Piece 21 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://cdn.leonardo.ai/users/739d8296-3baf-491b-a8ce-66bc0749cc8b/generations/a9bb04b0-1be3-4a70-99ce-1611313ee375/Leonardo_Anime_XL_A_dazzlingly_astronomic_magentahued_familiar_1.jpg?w=512" alt="Phoenix Artwork">
+                <div class="art-piece-info">
+                    <h2>Wolf imagination</h2>
+                </div>
+            </div>
+
+            <!-- Art Piece 22 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://cdn.leonardo.ai/users/abad66de-3b0d-498b-af58-fd323633cccf/generations/2e0111c1-a649-440c-b19d-cef0bd80f4eb/Leonardo_Lightning_XL_Wombat_illustrations_burst_with_vibrant_0.jpg">
+                <div class="art-piece-info">
+                    <h2>Bear</h2>
+                </div>
+            </div>
+
+            <!-- Art Piece 23 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://cdn.leonardo.ai/users/a9b6dfb7-92ed-40c6-a334-aaf69fc163f4/generations/8a742615-d7bc-4bb0-8ffd-e2b14667f4bc/Leonardo_Anime_XL_A_vibrant_scene_of_a_cozy_flower_shop_filled_0.jpg?w=512">
+                <div class="art-piece-info">
+                    <h2>Girl Flower buke</h2>
+                </div>
+            </div>
+
+            <!-- Art Piece 24 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://cdn.leonardo.ai/users/564d2b1c-0eab-4002-995d-4908907e96b3/generations/1d147a3c-df26-46d9-842f-269f15350ca5/Leonardo_Lightning_XL_A_small_adorable_goat_with_vibrant_gradi_2.jpg?w=512">
+                <div class="art-piece-info">
+                    <h2>Rainbow sheep</h2>
+                </div>
+            </div>
+        </div>
+
+<div class="art-grid">
+            <!-- Art Piece 25 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://cdn.leonardo.ai/users/42e83301-40ba-4740-a823-497797a6590d/generations/d076eceb-be21-47e6-8557-8c8633dbdded/variations/alchemyrefiner_alchemymagic_0_d076eceb-be21-47e6-8557-8c8633dbdded_0.jpg">
+                <div class="art-piece-info">
+                    <h2>Forest</h2>
+                </div>
+            </div>
+
+            <!-- Art Piece 26 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://cdn.leonardo.ai/users/2b01d2e5-130a-4b80-848d-9ff1023b6932/generations/9ba9c452-7b27-4d3a-ba23-868751ae4ecc/variations/alchemyrefiner_alchemymagic_0_9ba9c452-7b27-4d3a-ba23-868751ae4ecc_0.jpg?w=512">
+                <div class="art-piece-info">
+                    <h2>Night Moon</h2>
+                </div>
+            </div>
+
+            <!-- Art Piece 27 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://cdn.leonardo.ai/users/49b365dc-c469-4724-9062-25fae83b0903/generations/aa59f6fa-ea97-41e9-84d6-352a58ee0112/variations/alchemyrefiner_alchemymagic_1_aa59f6fa-ea97-41e9-84d6-352a58ee0112_0.jpg">
+                <div class="art-piece-info">
+                    <h2>Asthetic</h2>
+                </div>
+            </div>
+
+            <!-- Art Piece 28 -->
+            <div class="art-piece" onclick="openLightbox(this)">
+                <img src="https://cdn.leonardo.ai/users/71d9d699-c4a0-4e91-ad72-9c51fc718b46/generations/4764a4b8-6d55-4f3d-b2fb-0bbebc06a66f/Leonardo_Phoenix_A_lush_verdant_jungle_is_depicted_in_vivid_de_1.jpg">
+                <div class="art-piece-info">
+                    <h2>Mountain Reflection</h2>
+                 
+                </div>
+            </div>
+        </div>
+        
+</section>
+
+<section class="Our vision" id="vision">
+  <h2>Our Vision</h2>
+  <p>ArtVerse was born from a passionate belief that art should be accessible to everyone, everywhere.
+     In a world where physical galleries can be limited by geography, time, and physical constraints,
+     we've created a revolutionary digital platform that breaks down these barriers,
+     bringing extraordinary artistic experiences directly to your screen.
+  </p>
+</section>
+
+<section class="about-us" id="about">
+  <h2>About Us</h2>
+  <p>
+    Welcome to the Virtual Photo Gallery, your portal to a world of creativity and imagination. 
+    Our platform showcases stunning artwork and photography that inspire and captivate. 
+    We are committed to providing a seamless browsing experience, connecting you to the beauty 
+    of art and visuals like never before. Explore our curated collections and let your creativity 
+    soar with us!
+    Our mission is to bridge the gap between artists and art lovers,
+    creating a space where art thrives and stories are shared. 
+    Whether you're a seasoned artist, an aspiring photographer,
+    or simply an admirer of beauty, Gallery Verse is your creative sanctuary.
+
+    Thank you for being part of our journey. Together, let's celebrate the power of visual storytelling.
+  </p>
+</section>
+
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2024 Gallery Verse - All Rights Reserved</p>
+    <div class="social-icons">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">Pinterest</a>
+    </div>
+  </footer>
+
+  <script>
+    function scrollToGallery() {
+      document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
+
